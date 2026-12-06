@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Files exported every night from the shop's order system (made by data/generate.py).
+    meta:
+      external_location: "read_csv('data/raw/{name}.csv', header = true, auto_detect = true, all_varchar = true)"
+    tables:
+      - name: customers
+      - name: products
+      - name: orders
+        description: One row per order, but the export sometimes sends the same order twice. The copy with the latest _ingested_at is the truth.
+      - name: order_items
+        description: One row per line. A negative quantity is a return of that line.

@@ -1,0 +1,7 @@
+{
+  "name": "Data Dhaba · Retail SQL warehouse",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -r requirements.txt && python data/generate.py --seed ${GITHUB_USER:-datadhaba}",
+  "containerEnv": { "DBT_PROFILES_DIR": "." },
+  "customizations": { "vscode": { "extensions": ["innoverio.vscode-dbt-power-user", "ms-python.python"] } }
+}

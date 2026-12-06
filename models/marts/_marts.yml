@@ -1,0 +1,35 @@
+version: 2
+
+# These dbt tests run with `dbt build`. Add more as you learn (step 7 of the guide).
+models:
+  - name: fct_orders
+    description: One row per order (latest copy), with gross, returned and net amounts in rupees.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['delivered', 'shipped', 'cancelled', 'returned']
+
+  - name: dim_customers
+    description: One row per customer, including -1 "Unknown customer".
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: dim_products
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+
+  - name: mart_monthly_city_revenue
+    description: Net revenue by month (IST) and city, revenue orders only.

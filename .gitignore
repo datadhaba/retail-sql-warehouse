@@ -1,0 +1,8 @@
+target/
+dbt_packages/
+logs/
+warehouse.duckdb*
+data/raw/
+__pycache__/
+.venv/
+.user.yml
